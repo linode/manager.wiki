@@ -49,6 +49,8 @@ src/dnsmanager/layouts/IndexPage.js:                  <Link to={`/dnsmanager/${z
 src/dnsmanager/layouts/IndexPage.js:            <Link to="/dnsmanager/create" className="btn btn-primary">Add a zone</Link>
 ```
 
+Inside of JSX there may be some logic, but most likely there will be variables and logic above the JSX that do some of the work to determine how the JSX will be displayed and which variables will be rendered.
+
 ### How to debug failing tests
 Run `npm run test:debug`
 
