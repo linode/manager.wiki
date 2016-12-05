@@ -52,5 +52,15 @@ src/dnsmanager/layouts/IndexPage.js:            <Link to="/dnsmanager/create" cl
 ### How to debug failing tests
 Run `npm run test:debug`
 
+Go to the failing test and enter a console.log on each line.  Every line that you can. usually the line right before and after a ; with a line break. You'll then find out which line it's failing on.  This may be a problem with the test itself, or a problem with the code it references.  If it's a problem with the code it references, it could be a conditional that's not being met.  The only other way to get some debugging in there is to console.log on every line if you can't find the line it's erroring out on.  Here's some handy commands for that if you use vim.
+
+```
+%s/;\n/;\rconsole.log('REPLACETHIS!');\r/g
+let n=[0] | %s/REPLACETHIS!/\=line(".") . " from rescue page"/g
+```
+then when you find the statement, remember the statement because the line numbers will be all off when you return the page back to normal with
+```
+%s/^console.log(.*\n//g
+```
 
 ### try catch (console.error)
