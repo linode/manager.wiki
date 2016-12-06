@@ -67,7 +67,7 @@ then when you find the statement, remember the statement because the line number
 
 ### Code reuse
 
-In order to use a function in a different file you have to export it from the current one.  Lets take an example like this:
+In order to use a function in a different file you have to export it from the current one.  Let's take a truncated example like this:
 ```javascript
 export class EditPage extends Component {
   constructor() {
@@ -91,10 +91,12 @@ export class EditPage extends Component {
 }
 ```
 
-and you want to reuse `getItem()` in a different file.  First we move it out of the class in the same file and make sure that works, then we use it in the other file.  Finally we make a component out of that function and use it wherever we would like.
+and you want to reuse `getItem()` in a different file.  Let's make a component out of that function and use it wherever we would like.
 
-It starts out looking like this:
+The component
 ```javascript
+import { Component } from 'react';
+
 export function getItem() {
   // do work
   dispatch...
@@ -102,6 +104,11 @@ export function getItem() {
   return <div>Some JSX</div>;
   // something like that
 }
+```
+
+```javascript
+import { Component } from 'react';
+import { getItem } from '~/src/path/to/components/GetItem.js';
 
 export class EditPage extends Component {
   constructor() {
@@ -120,7 +127,7 @@ export class EditPage extends Component {
 and in the other file:
 ```javascript
 import { Component } from 'react';
-import { getItem } from '~/src/path/to/orig/file/editPage.js';
+import { getItem } from '~/src/path/to/components/GetItem.js';
 
 export class NewPage extends Component {
   constructor() {
@@ -130,7 +137,7 @@ export class NewPage extends Component {
 
   render() {
     return (
-     <div>{ getItem() }</div>
+     <p>{ this.getItem() }</p>
     )
   }
 }
