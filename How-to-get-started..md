@@ -1,0 +1,115 @@
+## Inspect element of thing you want to change.
+
+In this project the inspect element tool is useful, but sometimes won't provide enough information to `git grep` through the codebase successfully and find the exact match you are looking for.  You can also click the source link at the bottom of the page to go to the source code on github and try finding in that page, but this won't work if it's a component.  
+
+The successful way of finding the element in the code you want is: first installing the React dev tools browser extension in Chrome, then traversing the DOM up till you find something identifiable and unique in the inspector,   and finally make sure that is highlighted and then click the React section in the dev tools.  This should give you the JSX name for the component that you can `git grep` for.
+* ![image](https://cloud.githubusercontent.com/assets/1616275/20851288/90961f02-b8ad-11e6-8f01-e31e2165dad7.png)
+* ![image](https://cloud.githubusercontent.com/assets/1616275/20851321/d9dc5186-b8ad-11e6-83d9-535ade219d0e.png)
+* ![image](https://cloud.githubusercontent.com/assets/1616275/20851346/fc1a0888-b8ad-11e6-9e85-e7840a37b67e.png)
+
+
+## Find the place in the code where the element is generated.
+
+After git grepping you'll most likely find yourself in a block of JSX code.
+`git grep dnsmanager | grep Link`
+```
+src/dnsmanager/layouts/IndexPage.js:                  <Link to={`/dnsmanager/${z.id}`}>{z.dnszone}</Link>
+src/dnsmanager/layouts/IndexPage.js:            <Link to="/dnsmanager/create" className="btn btn-primary">Add a zone</Link>
+```
+
+Inside of JSX there may be some logic, but most likely there will be variables and logic above the JSX that do some of the work to determine how the JSX will be displayed and which variables will be rendered.
+
+## How to debug failing tests
+Run `npm run test:debug`
+
+Go to the failing test and enter a `console.log` on each line.  Every line that you can. usually the line right before and after a `;` with a line break. You'll then find out which line it's failing on.  This may be a problem with the test itself, or a problem with the code it references.  If it's a problem with the code it references, it could be a conditional that's not being met.  The only other way to get some debugging in there is to `console.log` on every line if you can't find the line it's erroring out on.  Here's some handy commands for that if you use vim.
+
+```
+%s/;\n/;\rconsole.log('REPLACETHIS!');\r/g
+let n=[0] | %s/REPLACETHIS!/\=line(".") . " from rescue page"/g
+```
+then when you find the statement, remember the statement because the line numbers will be all off when you return the page back to normal with
+```
+%s/^console.log(.*\n//g
+```
+
+## Code reuse
+
+In order to use a function in a different file you have to export it from the current one.  Let's take a truncated example like this:
+```javascript
+export class EditPage extends Component {
+  constructor() {
+    super();
+    this.getItem = this.getItem.bind(this);
+  }
+
+  getItem() {
+    // do work
+    dispatch...
+    this.setState({ ... });
+    return <div>Some JSX</div>;
+    // something like that
+  }
+
+  render() {
+    return (
+      <div>{this.getItem()}</div>
+    )
+  }
+}
+```
+
+and you want to reuse `getItem()` in a different file.  Let's make a component out of that function and use it wherever we would like.
+
+The component
+```javascript
+import { Component } from 'react';
+
+export function getItem() {
+  // do work
+  dispatch...
+  this.setState({ ... });
+  return <div>Some JSX</div>;
+  // something like that
+}
+```
+
+The original file will look like:
+```javascript
+import { Component } from 'react';
+import { getItem } from '~/src/path/to/components/GetItem.js';
+
+export class EditPage extends Component {
+  constructor() {
+    super();
+    this.getItem = getItem.bind(this);
+  }
+
+  render() {
+    return (
+      <div>{this.getItem()}</div>
+    )
+  }
+}
+```
+
+and in the other file:
+```javascript
+import { Component } from 'react';
+import { getItem } from '~/src/path/to/components/GetItem.js';
+
+export class NewPage extends Component {
+  constructor() {
+    super();
+    this.getItem = getItem.bind(this);
+  }
+
+  render() {
+    return (
+     <p>{ this.getItem() }</p>
+    )
+  }
+}
+```
+
+## try catch (console.error)
