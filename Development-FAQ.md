@@ -106,6 +106,7 @@ export function getItem() {
 }
 ```
 
+The original file will look like:
 ```javascript
 import { Component } from 'react';
 import { getItem } from '~/src/path/to/components/GetItem.js';
