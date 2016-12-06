@@ -65,4 +65,29 @@ then when you find the statement, remember the statement because the line number
 %s/^console.log(.*\n//g
 ```
 
+### Code reuse
+
+In order to use a function in a different file you have to export it from the current one.  Lets take an example like this:
+```javascript
+export class EditPage extends Component {
+  constructor() {
+    super();
+    this.getItem = this.getItem.bind(this);
+  }
+
+  getItem() {
+    // do work
+    dispatch...
+    this.setState({ ... });
+    return <div>Some JSX</div>;
+    // something like that
+  }
+
+  render() {
+    return (
+      <div>{this.getItem()}</div>
+    )
+  }
+}
+```
 ### try catch (console.error)
