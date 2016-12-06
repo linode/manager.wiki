@@ -90,4 +90,50 @@ export class EditPage extends Component {
   }
 }
 ```
+
+and you want to reuse `getItem()` in a different file.  First we move it out of the class in the same file and make sure that works, then we use it in the other file.  Finally we make a component out of that function and use it wherever we would like.
+
+It starts out looking like this:
+```javascript
+export function getItem() {
+  // do work
+  dispatch...
+  this.setState({ ... });
+  return <div>Some JSX</div>;
+  // something like that
+}
+
+export class EditPage extends Component {
+  constructor() {
+    super();
+    this.getItem = getItem.bind(this);
+  }
+
+  render() {
+    return (
+      <div>{this.getItem()}</div>
+    )
+  }
+}
+```
+
+and in the other file:
+```javascript
+import { Component } from 'react';
+import { getItem } from '~/src/path/to/orig/file/editPage.js';
+
+export class NewPage extends Component {
+  constructor() {
+    super();
+    this.getItem = getItem.bind(this);
+  }
+
+  render() {
+    return (
+     <div>{ getItem() }</div>
+    )
+  }
+}
+```
+
 ### try catch (console.error)
