@@ -1,14 +1,24 @@
 # Development FAQ
 
-## Misc
+## React
 
-### Running tests runs out of memory
+### JSX and constructors
 
-See #188. TLDR: try `node --max_old_space_size=8000 ./node_modules/.bin/karma start karma.conf.js` to increase the amount of memory node is allocated.
+Here are some equivalencies:
 
-### Always await async functions
+```js
+class RenderIt extends React.Component { ... }
 
-It is important to always await sync functions (such as `mount` and `*.instance().componentDidMount`). Otherwise you may end up with race conditions. Things may even appear to work correctly for a while.
+new RenderIt({ prop1: '1', prop2: [] });
+<RenderIt prop1="1" prop2={[]} />;
+```
+
+```js
+function RenderIt(props) { ... }
+
+RenderIt({ prop1: '1', prop2: [] });
+<RenderIt prop1="1" prop2={[]} />;
+```
 
 ## Enzyme
 
@@ -31,3 +41,13 @@ To recap the above link, here are valid arguments to `find()`:
 ### Use mount when testing input onChange
 
 Not completely sure why this is necessary.
+
+## Misc
+
+### Running tests runs out of memory
+
+See #188. TLDR: try `node --max_old_space_size=8000 ./node_modules/.bin/karma start karma.conf.js` to increase the amount of memory node is allocated.
+
+### Always await async functions
+
+It is important to always await sync functions (such as `mount` and `*.instance().componentDidMount`). Otherwise you may end up with race conditions. Things may even appear to work correctly for a while.
