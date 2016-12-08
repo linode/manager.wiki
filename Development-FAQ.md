@@ -62,7 +62,7 @@ RenderIt({ prop1: '1', prop2: [] });
 <RenderIt prop1="1" prop2={[]} />;
 ```
 
-## Enzyme
+## Tests
 
 ### Cannot find HTML element on Enzyme object
 
@@ -73,16 +73,41 @@ page.find(<div>My content</div>);
 
 This will never [work](https://github.com/airbnb/enzyme/blob/master/docs/api/ReactWrapper/find.md). The only JSX objects that can be found by `find()` are `React.Component`s.
 
-To recap the above link, here are valid arguments to `find()`:
+Don't:
 
-* `page.find('.div [type="number"]')`
-* `page.find(<MyComponent />)`
-* `page.find('MyComponent')`
-* `page.find({ href: '/my/url' })`
+```js
+page.find(<div>My text</div>)
+page.find('div')
+```
+
+Do:
+
+```js
+page.find('.div [type="number"]')
+page.find(<MyComponent />)
+page.find('MyComponent')
+page.find({ href: '/my/url' })
+```
 
 ### Use mount when testing input onChange
 
 Not completely sure why this is necessary.
+
+### Avoid using `to.equal(true)`
+
+This produces mostly meaningless error messages when a test fails and almost always immediately requires more debugging to figure out what exactly is false.
+
+Don't:
+
+```js
+expect(myStub.calledOnce).to.equal(true);
+```
+
+Do:
+
+```js
+expect(myStub.callCount).to.equal(1);
+```
 
 ## Misc
 
@@ -92,4 +117,4 @@ See #188. TLDR: try `node --max_old_space_size=8000 ./node_modules/.bin/karma st
 
 ### Always await async functions
 
-It is important to always await sync functions (such as `mount` and `*.instance().componentDidMount`). Otherwise you may end up with race conditions. Things may even appear to work correctly for a while.
+It is important to always await sync functions (such `shallow(<Foo />).instance().componentDidMount()`). Otherwise you may end up with tests that may even appear to work correctly for a while but may also break at any time.
