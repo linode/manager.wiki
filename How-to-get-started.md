@@ -81,7 +81,6 @@ import { getItem } from '~/src/path/to/components/GetItem.js';
 export class EditPage extends Component {
   constructor() {
     super();
-    this.getItem = getItem.bind(this);
   }
 
   render() {
@@ -100,7 +99,6 @@ import { getItem } from '~/src/path/to/components/GetItem.js';
 export class NewPage extends Component {
   constructor() {
     super();
-    this.getItem = getItem.bind(this);
   }
 
   render() {
