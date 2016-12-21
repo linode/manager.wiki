@@ -40,7 +40,6 @@ In order to use a function in a different file you have to export it from the cu
 export class EditPage extends Component {
   constructor() {
     super();
-    this.getItem = this.getItem.bind(this);
   }
 
   getItem() {
