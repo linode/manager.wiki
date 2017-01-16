@@ -62,7 +62,23 @@ RenderIt({ prop1: '1', prop2: [] });
 <RenderIt prop1="1" prop2={[]} />;
 ```
 
+## Linter
+
+### Value must be omitted for boolean attributes
+
+The following are equivalent:
+
+```
+<MyThinger foo={true} />
+```
+
+```
+<MyThinger foo />
+```
+
 ## Tests
+
+Value
 
 ### Cannot find HTML element on Enzyme object
 
