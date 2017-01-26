@@ -2,6 +2,12 @@
 
 ## Javascript/ES6
 
+### When to use classes or ids
+
+For styling purposes, you should use classes following the [BEM](http://getbem.com/introduction/) / [SUIT](https://suitcss.github.io/) convention. Neither ids or classes should be used for interacting with the DOM because you should not be interacting with the DOM in React. (Exceptions can be made for integration with 3rd-party tools or 1st-party plugins [Glish, Weblish]).
+
+Ids should be used to link inputs and labels. Ids are also acceptable for use in naming elements for tests. However, they should not follow the BEM / SUIT style so as not to create confusion between the use of classes and ids outside the context of tests where the context is mostly styling.
+
 ### Promisifying a function
 
 If a function takes a callback but you'd rather just use the `await` keyword, you can "promisify" it like so:
