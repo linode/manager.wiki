@@ -143,8 +143,7 @@ It is important to always await sync functions (such `shallow(<Foo />).instance(
 
 ### Filesystem runs out of memory after a while of Sketch usage
 
-See [https://medium.com/@thomasdegry/how-sketch-took-over-200gb-of-our-macbooks-cb7dd10c8163#.ytajsmmnh](
-How Sketch took over 200GB of our MacBooks)
+See [How Sketch took over 200GB of our MacBooks](https://medium.com/@thomasdegry/how-sketch-took-over-200gb-of-our-macbooks-cb7dd10c8163).
 
 tldr:
 
