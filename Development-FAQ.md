@@ -140,3 +140,14 @@ See #188. TLDR: try `node --max_old_space_size=8000 ./node_modules/.bin/karma st
 ### Always await async functions
 
 It is important to always await sync functions (such `shallow(<Foo />).instance().componentDidMount()`). Otherwise you may end up with tests that may even appear to work correctly for a while but may also break at any time.
+
+### Filesystem runs out of memory after a while of Sketch usage
+
+See [https://medium.com/@thomasdegry/how-sketch-took-over-200gb-of-our-macbooks-cb7dd10c8163#.ytajsmmnh](
+How Sketch took over 200GB of our MacBooks)
+
+tldr:
+
+```sh
+defaults write -app Sketch ApplePersistence -bool no
+```
