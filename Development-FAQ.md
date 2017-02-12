@@ -150,3 +150,9 @@ tldr:
 ```sh
 defaults write -app Sketch ApplePersistence -bool no
 ```
+
+And if you want to clear out the system revision history (because it's taking about half your disk space...):
+
+```sh
+sudo rm -rf /.DocumentRevisions-V100
+```
