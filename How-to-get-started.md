@@ -117,8 +117,9 @@ Here we'll be using the Nodebalancers page as an example.  To start out we have 
 
 Nodebalancers > Nodebalancer
 
-Here is an early version of the nodebalancers page 
-```javascript src/nodebalancers/index.js
+Here is an early version of the nodebalancers page
+`src/nodebalancers/index.js`
+```javascript
 import React from 'react';
 import { Route, IndexRoute } from 'react-router';
 
@@ -155,7 +156,7 @@ touch IndexPage.js
 ```
 
 then in `src/nodebalancers/nodebalancer/index.js`
-```javascript src/nodebalancers/nodebalancer/index.js
+```javascript
 import React from 'react';
 import { Route, IndexRoute } from 'react-router';
 
@@ -169,7 +170,8 @@ export default (
 ```
 
 then we add a placeholder for the new page. IndexPage.js
-```javascript src/nodebalancers/nodebalancer/layouts/IndexPage.js
+`src/nodebalancers/nodebalancer/layouts/IndexPage.js`
+```javascript
 export default function () {
   return null;
 }
