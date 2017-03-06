@@ -111,4 +111,69 @@ export class NewPage extends Component {
 }
 ```
 
+## Adding a new page
+
+Here we'll be using the Nodebalancers page as an example.  To start out we have a Nodebalancers page and we want to look at an individual nodebalancer summary page.
+
+Nodebalancers > Nodebalancer
+
+Here is an early version of the nodebalancers page 
+```javascript src/nodebalancers/index.js
+import React from 'react';
+import { Route, IndexRoute } from 'react-router';
+
+import IndexPage from './layouts/IndexPage';
+import CreatePage from './layouts/CreatePage';
+import NodebalancerPage from './nodebalancer';
+
+export default (
+  <Route path="/nodebalancers">
+    <IndexRoute component={IndexPage} />
+    <Route path="create" component={CreatePage} />
+    {NodebalancerPage}
+  </Route>
+);
+```
+
+then we add these two lines
+```javascript
+import NodebalancerPage from './nodebalancer';
+```
+```javascript
+{NodebalancerPage}
+```
+
+We make all the new files and directories we'll need.
+```
+cd src
+cd nodebalancers
+mkdir nodebalancer
+touch index.js
+mkdir layouts
+cd layouts
+touch IndexPage.js
+```
+
+then in `src/nodebalancers/nodebalancer/index.js`
+```javascript src/nodebalancers/nodebalancer/index.js
+import React from 'react';
+import { Route, IndexRoute } from 'react-router';
+
+import IndexPage from './layouts/IndexPage';
+
+export default (
+  <Route path=":nbLabel">
+    <IndexRoute component={IndexPage} />
+  </Route>
+);
+```
+
+then we add a placeholder for the new page. IndexPage.js
+```javascript src/nodebalancers/nodebalancer/layouts/IndexPage.js
+export default function () {
+  return null;
+}
+```
+
+
 ## try catch (console.error)
