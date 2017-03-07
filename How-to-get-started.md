@@ -177,5 +177,57 @@ export default function () {
 }
 ```
 
+## Getting Data from the API
+
+In this example we'll show getting data from the API where that data happens to be a subresource.
+Before you start please compare these code samples to the implemented code as the method to get data out of the API might change.
+
+First we have to change the manager code that interacts with the API. Let's take a look at the `src/api/configs/nodebalancers.js` file.  Before it looked like this:
+```javascript
+import {
+  genConfig, ReducerGenerator, genActions,
+  ONE, MANY, PUT, DELETE, POST,
+} from '~/api/apiResultActionReducerGenerator';
+
+export const config = genConfig({
+  plural: 'nodebalancers',
+  singular: 'nodebalancers',
+  endpoint: id => `/nodebalancers/${id}`,
+  supports: [ONE, MANY, PUT, DELETE, POST],
+});
+
+export const actions = genActions(config);
+export const { reducer } = new ReducerGenerator(config);
+```
+
+Afterwards we add a subresource.  This gets the data from the API and the rest of the codebase does the actual [XHR](https://xhr.spec.whatwg.org/) to the API and puts the response into the Redux state, this code tells it what you want and how to put it in.
+This is what it looks like after:
+```javascript
+import {
+  genConfig, ReducerGenerator, genActions,
+  ONE, MANY, PUT, DELETE, POST,
+} from '~/api/apiResultActionReducerGenerator';
+
+export const config = genConfig({
+  plural: 'nodebalancers',
+  singular: 'nodebalancers',
+  endpoint: id => `/nodebalancers/${id}`,
+  supports: [ONE, MANY, PUT, DELETE, POST],
+  subresources: {
+    _configs: {
+      plural: 'configs',
+      singular: 'config',
+      endpoint: (id, nbConfigId) => `/nodebalancers/${id}/configs/${nbConfigId}`,
+      supports: [ONE, MANY, PUT, POST, DELETE],
+    },
+  },
+});
+
+export const actions = genActions(config);
+export const { reducer } = new ReducerGenerator(config);
+```
+
+Once that is added we can come back to our file and pull that data out of the Redux state and display it.
+
 
 ## try catch (console.error)
