@@ -244,9 +244,10 @@ export class IndexPage extends Component {
   }
   constructor(props) {
 ```
-I've truncated it for clarity.  Then we make sure the props which comes from the Redux state matches the react state which is specific to this page that we're currently on.
+I've truncated it for clarity.  First we get the id from the nodebalancer label.  This was passed to us from the previous page, then we want to get all of the configs for that nodebalancer.
 
-First we get the id from the nodebalancer label.  This was passed to us from the previous page, then we want to get all of the configs for that nodebalancer.
+Then we make sure the props which comes from the Redux state matches the react state which is specific to this page that we're currently on.
+
 
 ```javascript
 constructor(props) {
