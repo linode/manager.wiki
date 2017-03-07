@@ -229,5 +229,65 @@ export const { reducer } = new ReducerGenerator(config);
 
 Once that is added we can come back to our file and pull that data out of the Redux state and display it.
 
+First we add the data to the preload function inside of the IndexPage class
+```javascript
+export class IndexPage extends Component {
+  static async preload({ dispatch, getState }, { nbLabel }) {
+    try {
+      const { id } = await dispatch(getObjectByLabelLazily('nodebalancers', nbLabel));
+      await dispatch(nodebalancers.configs.all([id]));
+    } catch (response) {
+      // eslint-disable-next-line no-console
+      console.error(response);
+      dispatch(setError(response));
+    }
+  }
+  constructor(props) {
+```
+I've truncated it for clarity.  Then we make sure the props which comes from the Redux state matches the react state which is specific to this page that we're currently on.
+
+First we get the id from the nodebalancer label.  This was passed to us from the previous page, then we want to get all of the configs for that nodebalancer.
+
+```javascript
+constructor(props) {
+  super(props);
+  const updateCurrentNodebalancer = (setState) => (props) => {
+    const currentNodebalancer = Object.values(props.nodebalancers.nodebalancers).filter(
+      n => n.label === props.params.nbLabel)[0];
+      (setState || this.setState)({ currentNodebalancer });
+  };
+
+  // currentNodebalancer needs to be updated now and every time props changes
+  this.componentWillUpdate = updateCurrentNodebalancer;
+  this.componentWillUpdate((state) => {
+    this.state = { ...this.state, ...state };
+  })(props);
+}
+```
+This code makes sure the props and the state are up to date with each other.
+
+At the bottom of the file we have this code that interfaces with React and Redux
+```javascript
+IndexPage.propTypes = {
+  dispatch: PropTypes.func,
+  nodebalancers: PropTypes.object,
+};
+
+function select(state) {
+  return {
+    nodebalancers: state.api.nodebalancers,
+  };
+}
+export default connect(select)(IndexPage);
+```
+
+And finally inside the render function we can display the nodebalancer configs
+```javascript
+render() {
+  const { nbLabel } = this.props.params;
+  const { configs } = this.state.currentNodebalancer._configs;
+  console.log('nodebalancer configs ', configs);
+```
+
 
 ## try catch (console.error)
