@@ -313,6 +313,7 @@ After that we can add our new test.  The directory structure mimics the `src/` d
 ```
 cd nodebalancers
 mkdir nodebalancer
+cd nodebalancer
 touch IndexPage.js
 ```
 
