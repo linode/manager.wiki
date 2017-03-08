@@ -68,6 +68,16 @@ RenderIt({ prop1: '1', prop2: [] });
 <RenderIt prop1="1" prop2={[]} />;
 ```
 
+### React.Component.prototype.setState is asynchronous
+
+But it does take a callback:
+
+```js
+this.setState({ foo: bar }, () => {
+  console.log(this.state.foo); // bar
+})
+```
+
 ## Linter
 
 ### Value must be omitted for boolean attributes
