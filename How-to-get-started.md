@@ -294,7 +294,7 @@ render() {
 
 First we need test data so create a new file in `test/data` we can call it `test/data/nodebalancers.js`
 ```javascript
-export const apiTestNodebalancer = {
+export const nodebalancers = {
   // fill this out with data that is returned from the API
 }
 ```
@@ -321,7 +321,7 @@ Then we can start writing a test based off of another test.  Here is a basic boi
 ```javascript
 import React from 'react';
 import sinon from 'sinon';
-import { shallow } from 'enzyme';
+import { mount } from 'enzyme';
 import { expect } from 'chai';
 import { push } from 'react-router-redux';
 
