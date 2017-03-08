@@ -94,8 +94,6 @@ The following are equivalent:
 
 ## Tests
 
-Value
-
 ### Cannot find HTML element on Enzyme object
 
 ```js
@@ -121,9 +119,9 @@ page.find('MyComponent')
 page.find({ href: '/my/url' })
 ```
 
-### Use mount when testing input onChange
+### Use `mount` when testing input onChange (not `shallow`)
 
-Not completely sure why this is necessary.
+Synthetic events only fire when the component is mounted.
 
 ### Avoid using `to.equal(true)`
 
