@@ -290,5 +290,71 @@ render() {
   console.log('nodebalancer configs ', configs);
 ```
 
+## Writing a test for the new page you just added and the data you just got
+
+First we need test data so create a new file in `test/data` we can call it `test/data/nodebalancers.js`
+```javascript
+export const apiTestNodebalancer = {
+  // fill this out with data that is returned from the API
+}
+```
+
+Then we need to add that test data file to the `test/data/index.js` file
+```javascript
+import { nodebalancers } from './nodebalancers';
+```
+and
+```javascript
+[nodebalancers, 'nodebalancer', 'nodebalancers'],
+```
+you can see where to add these two lines from the context in the file
+
+After that we can add our new test.  The directory structure mimics the `src/` directory structure  
+```
+cd nodebalancers
+mkdir nodebalancer
+touch IndexPage.js
+```
+
+Then we can start writing a test based off of another test.  Here is a basic boilerplate to get started, you may need some of this, all of this, or more than all of this.
+```javascript
+import React from 'react';
+import sinon from 'sinon';
+import { shallow } from 'enzyme';
+import { expect } from 'chai';
+import { push } from 'react-router-redux';
+
+import { api } from '@/data';
+
+describe('path/to/page/youre/trying/to/test', () => {
+  const sandbox = sinon.sandbox.create();
+
+  afterEach(() => {
+    sandbox.restore();
+  });
+
+  const dispatch = sandbox.stub();
+
+  it('displays page youre trying to test', () => {
+    // add in test code here along with expect statements
+    // you can grep around the codebase for other examples
+  });
+});
+```
+
+Then we make these additions and change these lines for the nodebalancer case
+```javascript
+import { IndexPage } from '~/nodebalancers/nodebalancer/layouts/IndexPage';
+
+const { nodebalancers } = api;
+```
+
+And change these lines for the nodebalancer case
+```javascript
+describe('nodebalancers/nodebalancer/IndexPage', () => {
+```
+```javascript
+it('displays nodebalancer configs', () => {
+```
 
 ## try catch (console.error)
