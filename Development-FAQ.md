@@ -139,6 +139,34 @@ Do:
 expect(myStub.callCount).to.equal(1);
 ```
 
+## Git
+
+### Testing PR changes locally
+
+You can fetch a PR locally on Github like so:
+
+```sh
+$ git fetch origin pull/1363/head:test-changes-to-thingy
+$ git checkout test-changes-to-thingy
+```
+
+Alternatively, you can use [git-cpr](https://github.com/abemassry/git-cpr):
+
+```sh
+$ git cpr https://github.com/linode/manager/pull/1363
+$ git branch
+test-changes-to-thingy
+```
+
+### Committing / pushing changes to a PR that is not yours
+
+```sh
+$ git branch
+test-changes-to-thingy
+$ git commit -m "Fix padding of thingy"
+$ git push amassry test-changes-to-thingy
+```
+
 ## Misc
 
 ### Running tests runs out of memory
