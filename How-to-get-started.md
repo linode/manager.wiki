@@ -11,16 +11,16 @@ The successful way of finding the element in the code you want is: first install
 ## Find the place in the code where the element is generated.
 
 After git grepping you'll most likely find yourself in a block of JSX code.
-`git grep dnsmanager | grep Link`
+`git grep domains | grep Link`
 ```
-src/dnsmanager/layouts/IndexPage.js:                  <Link to={`/dnsmanager/${z.id}`}>{z.dnszone}</Link>
-src/dnsmanager/layouts/IndexPage.js:            <Link to="/dnsmanager/create" className="btn btn-primary">Add a zone</Link>
+src/domains/layouts/IndexPage.js:                  <Link to={`/domains/${z.id}`}>{z.dnszone}</Link>
+src/domains/layouts/IndexPage.js:            <Link to="/domains/create" className="btn btn-primary">Add a zone</Link>
 ```
 
 Inside of JSX there may be some logic, but most likely there will be variables and logic above the JSX that do some of the work to determine how the JSX will be displayed and which variables will be rendered.
 
 ## How to debug failing tests
-Run `npm run test:debug`
+Run `yarn run test:debug`
 
 Go to the failing test and enter a `console.log` on each line.  Every line that you can. usually the line right before and after a `;` with a line break. You'll then find out which line it's failing on.  This may be a problem with the test itself, or a problem with the code it references.  If it's a problem with the code it references, it could be a conditional that's not being met.  The only other way to get some debugging in there is to `console.log` on every line if you can't find the line it's erroring out on.  Here's some handy commands for that if you use vim.
 
@@ -37,6 +37,8 @@ then when you find the statement, remember the statement because the line number
 
 In order to use a function in a different file you have to export it from the current one.  Let's take a truncated example like this:
 ```javascript
+import React, { Component } from 'react';
+
 export class EditPage extends Component {
   constructor() {
     super();
@@ -44,9 +46,8 @@ export class EditPage extends Component {
 
   getItem() {
     // do work
-    dispatch...
-    this.setState({ ... });
-    return <div>Some JSX</div>;
+    const { content } = this.state;
+    return <div>{content}</div>;
     // something like that
   }
 
@@ -62,20 +63,19 @@ and you want to reuse `getItem()` in a different file.  Let's make a component o
 
 The component
 ```javascript
-import { Component } from 'react';
+import React from 'react';
 
-export function getItem() {
+getItem() {
   // do work
-  dispatch...
-  this.setState({ ... });
-  return <div>Some JSX</div>;
+  const { content } = this.state;
+  return <div>{content}</div>;
   // something like that
 }
 ```
 
 The original file will look like:
 ```javascript
-import { Component } from 'react';
+import React, { Component } from 'react';
 import { getItem } from '~/src/path/to/components/GetItem.js';
 
 export class EditPage extends Component {
@@ -191,7 +191,6 @@ import {
 
 export const config = genConfig({
   plural: 'nodebalancers',
-  singular: 'nodebalancers',
   endpoint: id => `/nodebalancers/${id}`,
   supports: [ONE, MANY, PUT, DELETE, POST],
 });
@@ -210,7 +209,6 @@ import {
 
 export const config = genConfig({
   plural: 'nodebalancers',
-  singular: 'nodebalancers',
   endpoint: id => `/nodebalancers/${id}`,
   supports: [ONE, MANY, PUT, DELETE, POST],
   subresources: {
