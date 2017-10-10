@@ -92,6 +92,19 @@ The following are equivalent:
 <MyThinger foo />
 ```
 
+### Preferred import order/formatting
+
+Group imports into possible six groups in this order:
+
+1. Node packages (e.g. path, process)
+2. Third-party packages (e.g. React, lodash)
+3. 1st-party external packages (e.g. components)
+4. src/~ rooted files (e.g. ~/constants)
+5. test/@ rooted files (e.g. @/common)
+6. Local files (e.g. ./Select)
+
+Separate each group with two newlines and order each group's elements alphabetically. Put three newlines after the final import before the code starts.
+
 ## Tests
 
 ### Cannot find HTML element on Enzyme object
